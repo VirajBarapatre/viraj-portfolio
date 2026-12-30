@@ -1,0 +1,84 @@
+--- a/README.md
++++ b/README.md
+@@ -1,61 +1,47 @@
+ # AI Dynamic Pricing Simulator
+ 
+-An **AI-powered simulator** that predicts **demand, revenue, and profit** for products across multiple categories and recommends the **optimal price** using Machine Learning.  
++This Flask application models demand from synthetic retail data and compares 50 prices within a product’s observed range. The recommendation maximizes predicted profit among those samples.  
+ 
+-🌐 **Live Demo**: [View on Render](https://dynamic-pricing-simulator.onrender.com/)  Render may take ~30s cold start
++🌐 **Live Demo**: [View on Render](https://dynamic-pricing-simulator.onrender.com/)  Render may take time to wake up.
+ 
+ ---
+ 
+ ## 🚀 Features
+ - 📊 Predicts **demand, revenue, profit** for user-input price
+-- 💡 Recommends **optimal product price** using ML models
++- 💡 Ranks sampled prices by modeled profit
+ - 🎨 Interactive **web interface** with Flask + Tailwind CSS
+ - 📈 Visualizes **Demand & Profit curves** with Chart.js
+ - 🛒 Dataset generator simulates **real-world market data** (20+ products per category)
+-- ⚡ Trained with **Random Forest** for accuracy & fast predictions  
++- ⚡ Estimates demand using **Extra Trees** with 50 estimators and seed 42  
+ 
+ ---
+ 
+ ## 📂 Project Structure
+ ```
+-ai-dynamic-pricing-simulator/
+-├── app.py                  # Main Flask app
+-├── extended_retail_data.py # Generates synthetic dataset
+-├── requirements.txt        # Python dependencies
+-├── README.md               # Project documentation
+-├── .gitignore              # Ignore cache & venv files
+-│
+-├── data/
+-│   └── extended_retail_data.csv   # Generated dataset (optional, can regenerate)
+-│
+-├── templates/
+-│   └── index.html          # Frontend page
++dynamic-pricing-simulator/
++├── app.py
++├── extended_retail_data.csv
++├── requirements.txt
++└── templates/
++    └── index.html
+ ```
+ 
+----
+-## ⚡ How to Run Locally
+-1. **Clone Repo**
++## Run locally
++
+ ```bash
+-git clone https://github.com/yourusername/ai-dynamic-pricing-simulator.git
+-cd ai-dynamic-pricing-simulator
++git clone https://github.com/VirajBarapatre/dynamic-pricing-simulator.git
++cd dynamic-pricing-simulator
++python -m pip install -r requirements.txt
++python app.py
+ ```
+ 
++Open [the local simulator](http://127.0.0.1:5000). Keep the bundled CSV next to app.py.
+ 
+-**Install Dependencies**
+-```bash
+-pip install -r requirements.txt
+-```
++## Interpreting the result
+ 
+-**Generate Dataset**
+-```bash
+-python dataset_generator.py
+-```
++The model estimates units sold. Revenue equals price multiplied by predicted units. Profit subtracts the unit cost for each predicted sale. Changing the cost can therefore shift the recommended price even when the demand curve stays the same.
+ 
+-**Run App**
+-```bash
+-python app.py
+-```
+-App will run at 👉 http://127.0.0.1:5000
++The sample is synthetic. A projected gain in this simulator cannot establish actual sales lift or a causal response to price.
+ 
+ 📸 Screenshots
+ 

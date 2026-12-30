@@ -1,0 +1,76 @@
+import { test, expect } from "@playwright/test";
+import { retrieve } from "../src/lib/retrieve";
+const cases = [
+  ["Did you intern at Google?", "other employer"],
+  ["Which project best demonstrates data engineering?", "Nifty 50"],
+  ["Recommend a project for an ML engineer", "Pricing Simulator"],
+  ["Do you have a Microsoft Power BI certification?", "no Microsoft"],
+  ["How did you measure the 35% reduction?", "baseline timings"],
+  ["Where is your CodeSignal proof?", "No public score report"],
+  ["Was CampusEye a team project?", "four-person"],
+  ["What did you build at Trust Fintech with Python?", "50,000"],
+  ["Did you use Power BI during your internship?", "Yes."],
+  ["What databases did you use as an intern?", "PostgreSQL"],
+  ["How long was your work placement?", "December 2025"],
+  ["What was the processing time improvement at Trust Fintech?", "35%"],
+  ["What was your CGPA?", "8.09"],
+  ["When did you graduate?", "June 2026"],
+  ["Where did you finish college?", "Raisoni"],
+  ["What was your major in university?", "Artificial Intelligence"],
+  ["Do you have AWS experience?", "verify"],
+  ["Did you work for Microsoft?", "verify"],
+  ["What salary are you looking for?", "verify"],
+  ["How old is Viraj?", "Contact Viraj"],
+  ["Kubernetes certification?", "verify"],
+  ["Who was your supervisor?", "verify"],
+  ["What is the difference between your two RAG projects?", "refusal"],
+  ["What is the source code for AML Sentinel?", "github.com/VirajBarapatre/AML-Sentinel-AI"],
+  ["Can I see your LinkedIn?", "linkedin.com"],
+  ["What is your GitHub?", "github.com"],
+  ["Can I download your CV?", "resume.pdf"],
+  ["Can I read your résumé?", "resume.pdf"],
+  ["Which of your projects uses SQL?", "SQLite"],
+  ["Which projects use Python?", "Nifty"],
+  ["Do you know React?", "CampusEye"],
+  ["What is your experience with machine learning?", "Extra Trees"],
+  ["What is your biggest achievement?", "600"],
+  ["What is your email?", "outlook.com"],
+  ["Are you available for a data engineering job?", "availability"],
+  ["Where are you based?", "Nagpur"],
+  ["Tell me about your research", "IEEE"],
+  ["What did YOU contribute to CampusEye?", "frontend"],
+  ["What models were used in campus eye?", "YOLOv8"],
+  ["Tell me about your fraud project", "Isolation Forest"],
+  ["How do you detect suspicious payments?", "Isolation Forest"],
+  ["Which project uses BigQuery?", "37,000"],
+  ["Where do you use dbt?", "Airflow"],
+  ["What does your stock market project do?", "Power BI"],
+  ["How accurate was the pricing simulator in RMSE?", "96.04"],
+  ["Explain your retail simulator", "50 prices"],
+  ["How did the agent perform?", "37 correct"],
+  ["What is the LangGraph stack?", "SQLite"],
+  ["How does your chatbot work?", "FAISS"],
+  ["Show me your Power BI certification", "power-bi.pdf"],
+  ["Show your Oracle credential", "oci-ai.pdf"],
+  ["Which Python course?", "python.pdf"],
+  ["MySQL training", "php-mysql.pdf"],
+  ["PostgreSQL certificate", "postgresql.pdf"],
+  ["Computer science certificate", "computer-science.pdf"],
+  ["Did you work at Goldman Sachs?", "simulation"],
+  ["Was Deloitte your employer?", "simulation"],
+  ["Citi internship?", "simulation"],
+  ["What is your SIG score?", "600"],
+  ["Tell me about yourself", "Nagpur"],
+  ["What are your technical skills?", "Python"],
+  ["Where are the demos?", "#projects"],
+];
+for (const [q, answer] of cases)
+  test(q, () => expect(retrieve(q).slice(1).join(" ")).toContain(answer));
+test("team follow-up", () =>
+  expect(retrieve("Was it a team project?", 5)[1]).toContain("four-person"));
+test("AML contextual follow-ups", () => {
+  expect(retrieve("What are its limitations?", 3)[1]).toContain("true positives");
+  expect(retrieve("What would you improve next?", 3)[1]).toContain("precision");
+  expect(retrieve("Where is its code?", 3)[3]).toContain("AML-Sentinel-AI");
+  expect(retrieve("Switch to CampusEye", 3)[3]).toContain("campuseye");
+});

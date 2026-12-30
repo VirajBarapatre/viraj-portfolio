@@ -1,7 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
-  Link,
   createRootRouteWithContext,
   useRouter,
   HeadContent,
@@ -9,28 +8,29 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
+import regularFont from "@fontsource/work-sans/files/work-sans-latin-400-normal.woff2?url";
+import boldFont from "@fontsource/work-sans/files/work-sans-latin-600-normal.woff2?url";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go home
-          </Link>
-        </div>
+    <main className="wrap section">
+      <a className="brand" href="/">
+        <img width="40" height="40" src="/favicon.svg" alt="" />
+        Viraj Barapatre
+      </a>
+      <h1>Page not found.</h1>
+      <p>This address has moved or is incomplete.</p>
+      <div className="actions">
+        <a className="btn primary" href="/#projects">
+          Explore projects
+        </a>
+        <a className="btn" href="/">
+          Go home
+        </a>
       </div>
-    </div>
+    </main>
   );
 }
 
@@ -77,20 +77,33 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Crisp Portfolio Studio builds modern, crisp portfolio websites to showcase your projects and skills." },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Crisp Portfolio Studio builds modern, crisp portfolio websites to showcase your projects and skills." },
+      { title: "Viraj Barapatre | AI & Data Engineer" },
+      { name: "author", content: "Viraj Ravindra Barapatre" },
+      {
+        name: "description",
+        content:
+          "Explore Viraj Barapatre’s AI agents, market data pipelines, fintech experience and IEEE research from Nagpur, India.",
+      },
+      { property: "og:title", content: "Viraj Barapatre | AI & Data Engineer" },
+      {
+        property: "og:description",
+        content:
+          "Applied AI, data engineering and analytics projects, experience at Trust Fintech and research published in IEEE Xplore.",
+      },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
-      { name: "twitter:title", content: "Lovable App" },
-      { name: "twitter:description", content: "Crisp Portfolio Studio builds modern, crisp portfolio websites to showcase your projects and skills." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/414c9507-8907-414f-bf42-7d3ce2313849/id-preview-ff1fb925--b22b6654-311a-468e-8801-4371b43c1875.lovable.app-1780503789608.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/414c9507-8907-414f-bf42-7d3ce2313849/id-preview-ff1fb925--b22b6654-311a-468e-8801-4371b43c1875.lovable.app-1780503789608.png" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
+      {
+        rel: "preload",
+        as: "font",
+        href: regularFont,
+        type: "font/woff2",
+        crossOrigin: "anonymous",
+      },
+      { rel: "preload", as: "font", href: boldFont, type: "font/woff2", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
         href: appCss,
@@ -111,6 +124,12 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              'try{if(localStorage.getItem("portfolio-theme")==="light")document.documentElement.dataset.theme="light"}catch{}',
+          }}
+        />
         <HeadContent />
       </head>
       <body>
@@ -122,6 +141,31 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function RootComponent() {
+  useEffect(() => {
+    function feedback(event: MouseEvent) {
+      const el = event.target instanceof Element ? event.target.closest("a[download]") : null;
+      if (!el || !window.matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
+      el.querySelector("svg")?.animate(
+        [
+          { transform: "translateY(0)" },
+          { transform: "translateY(4px)" },
+          { transform: "translateY(0)" },
+        ],
+        { duration: 360, easing: "ease-out" },
+      );
+      el.animate(
+        [
+          { boxShadow: "0 0 0 0 transparent" },
+          { boxShadow: "0 0 0 3px var(--blue)" },
+          { boxShadow: "0 0 0 5px transparent" },
+        ],
+        { duration: 450 },
+      );
+    }
+    document.addEventListener("click", feedback);
+    return () => document.removeEventListener("click", feedback);
+  }, []);
+
   const { queryClient } = Route.useRouteContext();
 
   return (

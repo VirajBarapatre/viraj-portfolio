@@ -1,35 +1,42 @@
-# Crisp Showcase — Portfolio
+# Viraj Barapatre | AI & Data Engineer
 
-This repository is a polished portfolio template showcasing projects, skills, and contact information.
+A React and TanStack Start portfolio with six interactive projects, an evidence-linked assistant and a certificate viewer. The production preview serves the same client and server bundles as the Node handler in api/index.js.
 
-## Local development
+## Local workflow
 
-Install dependencies and run the dev server:
+Use Node 24 or newer, npm and Chrome. Run `npx playwright install firefox webkit` for cross-browser tests. The GitHub Actions job uses Playwright Chromium, Firefox and WebKit on Linux.
 
-```powershell
-npm install
+```sh
+npm ci
 npm run dev
 ```
 
-Open http://localhost:8080 in your browser.
+For a production preview, run the following commands. Open [localhost](http://localhost:5173) and restart the preview after each rebuild.
 
-## Deployment suggestions
+```sh
+npm run check
+npm run build
+node preview.local.mjs
+```
 
-- Vercel: create a new project, point to this repo, and set the framework to `vite` / `static` if needed. Vercel will auto-detect.
-- Note: this repo is ready for Vercel with `npm run build` and `dist` as the publish directory.
-- Netlify: connect repo and set build command `npm run build` and publish directory `dist`.
+Run `npm test` in another terminal. Playwright also starts the production preview automatically if the port is free. The suite checks sourced answers, follow-ups, document links, five viewport widths, WCAG checks with axe, keyboard interactions, themes, share URLs, fallback behavior and missing pages. Run `npm run audit:site` against a running preview for a local Lighthouse JSON report in lighthouse.local. External services are deliberately excluded from CI.
 
-## Enhancements included
+## Evidence and maintenance
 
-- Tailwind CSS + custom theme variables in `src/styles.css` for a Midnight Indigo aesthetic.
-- Sticky, blurred header and ambient hero glow for a modern look.
-- SEO meta tags in `src/routes/__root.tsx` and `src/routes/index.tsx`.
-- `public/favicon.svg` branding.
+- [Nifty market pipeline](https://github.com/VirajBarapatre/nifty-market-elt-pipeline) uses three Power BI screenshots in public/work.
+- [Agent evaluation](https://github.com/VirajBarapatre/Agentic-RAG-Portfolio) reports the 12 November 2026 run. The 40-question benchmark is separate from the local assistant regression suite.
+- [Pricing simulator](https://github.com/VirajBarapatre/dynamic-pricing-simulator) uses synthetic inputs. See [evaluation notes](docs/pricing.md) for reproduction.
+- [AML Sentinel](https://github.com/VirajBarapatre/AML-Sentinel-AI) has an independent, two-feature example with 150 synthetic profiles.
+- [Ask My Portfolio](https://github.com/VirajBarapatre/ask-my-portfolio-rag) opens Streamlit on request. Local answers use topic aliases, project context, TF-IDF and a curated index. Keep src/lib/retrieve.ts aligned with src/lib/project-data.ts and tests/answers.spec.ts.
+- [CampusEye](https://ieeexplore.ieee.org/document/11724117) is a team research project. The timeline is illustrative.
+- Internship results and the SIG assessment are résumé figures. The Forage documents are training simulations.
 
-## Next ideas (pick any to implement)
+To regenerate both responsive versions of the mathematical artwork, run `node --experimental-strip-types scripts/cloud.mjs`. The page uses the resulting WebP files and applies pointer tilt in the browser.
 
-- Add an image gallery or case-study pages for each project.
-- Add a lightweight CMS (e.g., Netlify CMS) to manage projects without code.
-- Add analytics and performance optimizations for production.
+With the preview running, create a tmp directory and run `node --experimental-strip-types scripts/assets.mjs`. This renders project cards into public/work and a candidate résumé into tmp/resume.pdf. Review the one-page PDF before replacing public/resume.pdf.
 
-If you want, I can implement any of the suggestions above. Which one should I do next? (or tell me design preferences: light/dark, color accent, font choices)
+## Deployment
+
+Build with npm run build and retain dist/client, dist/server, api/index.js and vercel.json together. Set VITE_SITE_URL to the HTTPS origin of a connected domain before building to update canonical URLs, sharing metadata, sitemap and robots. Update the printed link in scripts/resume.html if the address changes. The default is https://viraj-portfolio-three.vercel.app.
+
+The local preview records one route name per document view in .local/YYYY-MM-DD.log. CI and browsers sending DNT or Global Privacy Control skip counting. For deployment, optional server-only KV_REST_API_URL and KV_REST_API_TOKEN enable daily Redis hash counters with HINCRBY. Without those variables production counting is off. The counter excludes query strings, chat content, cookies, IP addresses and referrers. Counts represent page loads, including reloads.
