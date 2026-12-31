@@ -2696,12 +2696,14 @@ fieldset.demo {
 .viewer.resume-chooser {
   max-width: 520px;
 }
+.viewer.wide > h2,
 .resume-chooser > h2 {
   margin-inline-end: 48px;
   font-size: clamp(24px, 5vw, 32px);
   align-self: center;
   min-height: 32px;
 }
+.viewer.wide > button,
 .resume-chooser > button {
   top: 6px;
   right: 6px;
@@ -2732,5 +2734,20 @@ fieldset.demo {
     to {
       scale: 1;
     }
+  }
+}
+
+.resume-short {
+  display: none;
+}
+@media (max-width: 420px) {
+  .resume-short {
+    display: inline;
+  }
+  .resume-full {
+    display: none;
+  }
+  .resume-chooser .btn {
+    padding-inline: 6px;
   }
 }
