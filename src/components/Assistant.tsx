@@ -1,5 +1,6 @@
 import { projects } from "../lib/project-data";
 import { slugs } from "../lib/portfolio";
+import { retrieve } from "../lib/retrieve";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUp, ArrowUpRight, MessagesSquare } from "lucide-react";
 import { Dialog, DialogContent, DialogTrigger, DialogTitle, DialogDescription } from "./ui/dialog";
@@ -8,21 +9,15 @@ const hosted = "https://virajs-ask-my-portfolio.streamlit.app/";
 export function Assistant({ close }: { close?: (href: string) => void }) {
   const [history, setHistory] = useState<{ question: string; answer: string[] }[]>([]);
   const [live, setLive] = useState(false);
-  const [slow, setSlow] = useState(false);
-  useEffect(() => {
-    if (!live) return;
-    const timer = setTimeout(() => setSlow(true), 12000);
-    return () => clearTimeout(timer);
-  }, [live]);
+  const [attempt, setAttempt] = useState(0);
   const context = useRef(-1);
   const messages = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = messages.current;
     if (el) el.scrollTop = el.scrollHeight;
   }, [history]);
-  async function ask(q: string) {
+  function ask(q: string) {
     if (!q.trim()) return;
-    const { retrieve } = await import("../lib/retrieve");
     const answer = retrieve(q.trim(), context.current);
     context.current = slugs.findIndex(
       (slug, i) =>
@@ -39,10 +34,7 @@ export function Assistant({ close }: { close?: (href: string) => void }) {
         </button>
         <button
           aria-pressed={live}
-          onClick={() => {
-            if (!live) setSlow(false);
-            setLive(true);
-          }}
+          onClick={() => setLive(true)}
         >
           Live RAG <ArrowUpRight />
         </button>
@@ -50,19 +42,21 @@ export function Assistant({ close }: { close?: (href: string) => void }) {
       {live ? (
         <div className="remote">
           <small>
-            Hosted by Streamlit. Only questions entered inside this app go to the hosted service. If
-            it’s asleep, switch to local answers or{" "}
+            Live questions go to Streamlit. If the app is asleep, select “Yes, get this app
+            back up!” below and wait for it to start. If the frame stays blank,{" "}
             <a href={hosted} target="_blank" rel="noreferrer">
               open the full app
             </a>
             .
           </small>
-          {slow && (
-            <button className="text-action" onClick={() => setLive(false)}>
-              Still waiting? Continue locally
+          <div className="choices">
+            <button type="button" onClick={() => setAttempt((value) => value + 1)}>
+              Reload live app
             </button>
-          )}
+            <button type="button" onClick={() => setLive(false)}>Continue locally</button>
+          </div>
           <iframe
+            key={attempt}
             title="Ask My Portfolio on Streamlit"
             src={hosted + "?embedded=true"}
             referrerPolicy="no-referrer"
