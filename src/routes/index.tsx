@@ -316,6 +316,8 @@ function Portfolio() {
             width="200"
             height="200"
             src="/portrait-small.webp"
+            srcSet="/portrait-192.webp 192w, /portrait-288.webp 288w, /portrait-small.webp 480w, /portrait.jpg 1004w"
+            sizes="(max-width: 740px) 94px, min(21.12vw, 225px)"
             loading="lazy"
             fetchPriority="low"
             alt="Viraj Barapatre"
@@ -323,9 +325,9 @@ function Portfolio() {
           <div>
             <h2>About me</h2>
             <p>
-              I’m a computer science graduate from Nagpur. At Trust Fintech, when two reports
-              disagreed, I traced the difference back to the source records. I bring that same habit
-              to AI projects by checking which tool an agent picked and whether its answer holds up.
+              I’m a computer science graduate from Nagpur. At Trust Fintech, I traced discrepancies
+              between reports back to the source records. I take the same approach with AI agents,
+              checking which tools they choose and what evidence supports their answers.
             </p>
             <a href="#contact">
               Discuss a role <ArrowUpRight />

@@ -1264,6 +1264,10 @@ details b {
   letter-spacing: -0.03em;
 }
 .paper p,
+[data-theme="light"] .bio img {
+  box-shadow: 0 6px 18px #1426441a;
+  border-color: #c5cfde;
+}
 .bio p {
   margin: 14px 0;
 }
@@ -1283,6 +1287,7 @@ details b {
 }
 .bio p {
   max-width: 68ch;
+  text-wrap: pretty;
   font-size: 17px;
 }
 #skills b {
@@ -1382,7 +1387,13 @@ details b {
     margin: 0 0 12px 16px;
     border-radius: 15px;
   }
+  .bio h2 {
+    display: flex;
+    align-items: center;
+    min-height: 94px;
+  }
   .bio p {
+    clear: both;
     font-size: 15px;
   }
   #skills .row {

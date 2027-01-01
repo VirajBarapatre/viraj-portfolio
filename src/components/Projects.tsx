@@ -52,6 +52,8 @@ function Market() {
               width="1200"
               height="675"
               src={"/work/" + src + "-preview.webp"}
+              srcSet={`/work/${src}-560.webp 560w, /work/${src}-preview.webp 720w`}
+              sizes="(max-width: 740px) calc(88vw - 46px), (max-width: 900px) 82vw, min(56vw, 720px)"
               alt={name + " Power BI report"}
             />
             <span className="report-expand">
